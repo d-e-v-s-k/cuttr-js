@@ -208,7 +208,7 @@
                 //  truncate full sentences
                 case 'sentences':
 
-                    const sentences = str.match(/[^\.!\?]+[\.!\?]+/g) ?? [];
+                    const sentences = str.match(/(?:<(?:"[^"]*"|'[^']*'|[^'">])*>|[^.!?<])+[.!?]+/g) ?? [];
 
                     //  check if content (string) is longer than truncation limit
                     if (sentences.length > length) {
@@ -218,7 +218,7 @@
                         //  set visibility state
                         self.options.contentVisibilityState[thisIndex] = false;
                         //  return new string
-                        return sentences.splice(0,length).join(' ') + ' ' + ending + ' ';
+                        return sentences.slice(0,length).join('') + ' ' + ending + ' ';
 
                     } else {
                         return str;
